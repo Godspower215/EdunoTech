@@ -3,12 +3,14 @@
 // describing the photo that is needed. Never fill these with stock images that
 // imply Edunotech participation (blueprint 5.6).
 import Icon from './Icon.astro';
-interface Props { src?: string; alt?: string; need: string; ratio?: string; light?: boolean; class?: string; eager?: boolean; }
-const { src, alt = '', need, ratio = '4 / 3', light = false, class: className, eager = false } = Astro.props;
+import { srcsetFor } from '../lib/img';
+interface Props { src?: string; alt?: string; need: string; ratio?: string; light?: boolean; class?: string; eager?: boolean; sizes?: string; }
+const { src, alt = '', need, ratio = '4 / 3', light = false, class: className, eager = false, sizes = '(max-width: 760px) 100vw, 50vw' } = Astro.props;
+const srcset = srcsetFor(src);
 ---
 <figure class:list={['image-slot', { 'image-slot--light': light }, className]} style={`aspect-ratio:${ratio};margin:0`}>
   {src ? (
-    <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+    <img src={src} srcset={srcset} sizes={srcset ? sizes : undefined} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
   ) : (
     <figcaption class="image-slot__label" data-placeholder="photo"><Icon name="camera" size={16} /> Photo needed: {need}</figcaption>
   )}

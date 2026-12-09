@@ -24,7 +24,9 @@ const org = {
   '@type': 'Organization',
   '@id': `${home}#organization`,
   name: site.name,
+  ...((site as any).alternateNames?.length ? { alternateName: (site as any).alternateNames } : {}),
   url: home,
+  ...((site as any).areaServed ? { areaServed: { '@type': 'Country', name: (site as any).areaServed } } : {}),
   description: site.footerDescription,
   ...(site.logo ? { logo: new URL(site.logo, Astro.site).toString() } : {}),
   ...(site.contact.email ? { email: site.contact.email } : {}),
@@ -42,6 +44,27 @@ const org = {
     : {}),
   ...((site.socials as { url: string }[]).length ? { sameAs: (site.socials as { url: string }[]).map((s) => s.url) } : {}),
 };
+// Breadcrumb trail (Home > Page) so Google can show the site's structure in results.
+const crumbNames: Record<string, string> = {
+  '/about': 'About',
+  '/services': 'Services',
+  '/problem-solving-experience': 'Problem-Solving Experience',
+  '/ecic': 'ECIC',
+  '/contact': 'Contact',
+  '/privacy': 'Privacy Policy',
+  '/terms': 'Terms of Use',
+};
+const crumbName = crumbNames[canonical.pathname];
+const breadcrumbLd = !noindex && crumbName
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+        { '@type': 'ListItem', position: 2, name: crumbName, item: canonical.toString() },
+      ],
+    }
+  : null;
 const cfToken = site.analytics.cloudflareToken;
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
@@ -72,7 +95,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <script type="application/ld+json" set:html={JSON.stringify([org, ...jsonLd])} />
+    <script type="application/ld+json" set:html={JSON.stringify([org, ...jsonLd, ...(breadcrumbLd ? [breadcrumbLd] : [])])} />
     {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
     {cfToken && (
       <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>

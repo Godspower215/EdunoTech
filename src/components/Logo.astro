@@ -7,17 +7,23 @@ interface Props { variant?: 'light' | 'dark'; }
 const { variant = 'light' } = Astro.props;
 const dark = variant === 'dark';
 const src = dark ? site.logoOnDark || site.logo : site.logo;
+// A WebP copy of the PNG logo (a third of the size) is used where it exists.
+const webp = src === '/images/brand/edunotech-logo.png' ? '/images/brand/edunotech-logo.webp' : '';
 const tile = dark && !site.logoOnDark && Boolean(site.logo);
 ---
 {src ? (
   <span class:list={['logo', { 'logo--tile': tile, 'logo--footer': dark }]}>
-    <img src={src} alt={site.name} width="290" height="230" />
+    <picture>
+      {webp && <source srcset={webp} type="image/webp" />}
+      <img src={src} alt={site.name} width="290" height="230" />
+    </picture>
   </span>
 ) : (
   <span class:list={['wordmark', { 'wordmark--dark': dark }]} data-placeholder="logo">Eduno<span>tech</span></span>
 )}
 <style>
   .logo { display: inline-flex; }
+  .logo picture { display: contents; }
   .logo img { height: 56px; width: auto; }
   .logo--footer img { height: 72px; }
   .logo--tile { background: var(--white); border-radius: 12px; padding: 0.6rem 0.85rem; }
