@@ -6,6 +6,9 @@ import ImageSlot from '../components/ImageSlot.astro';
 import Placeholder from '../components/Placeholder.astro';
 import EcicInterestForm from '../components/EcicInterestForm.astro';
 import ecic from '../data/ecic.json';
+import { srcsetFor } from '../lib/img';
+const tile = '(max-width: 760px) 50vw, 320px';
+const half = '(max-width: 760px) 100vw, 50vw';
 
 type Photo = { src: string; alt: string; caption?: string; group?: string };
 type Announcement = { date: string; title: string; text: string; link?: string };
@@ -135,7 +138,7 @@ const fmtDate = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'n
 
       {winner?.show && (
         <div class="winner" id="winner">
-          <img class="winner__photo" src={winner.photo} alt={winner.photoAlt} loading="lazy" decoding="async" />
+          <img class="winner__photo" src={winner.photo} srcset={srcsetFor(winner.photo)} sizes={half} alt={winner.photoAlt} loading="lazy" decoding="async" />
           <div class="winner__body">
             <span class="winner__badge"><Icon name="trophy" size={18} /> {winner.heading}</span>
             <p class="winner__name">{winner.name ? winner.name : <Placeholder label="Winner's name" />}</p>
@@ -185,7 +188,7 @@ const fmtDate = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'n
                 {grp.items.map((g) => (
                   <li>
                     <figure>
-                      <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />
+                      <img src={g.src} srcset={srcsetFor(g.src)} sizes={tile} alt={g.alt} loading="lazy" decoding="async" />
                       {g.caption && <figcaption>{g.caption}</figcaption>}
                     </figure>
                   </li>
@@ -208,8 +211,8 @@ const fmtDate = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'n
     <section class:list={['section host', { 'section--neutral host--flip': idx % 2 === 1 }]} id={sp.id} aria-labelledby={`${sp.id}-title`}>
       <div class="container host__grid">
         <div class="host__photos">
-          {sp.photos[0] && <img class="host__main" src={sp.photos[0].src} alt={sp.photos[0].alt} loading="lazy" decoding="async" />}
-          {sp.photos.slice(1, 3).map((ph) => <img class:list={['host__side', { 'host__side--tall': sp.photos.length === 2 }]} src={ph.src} alt={ph.alt} loading="lazy" decoding="async" />)}
+          {sp.photos[0] && <img class="host__main" src={sp.photos[0].src} srcset={srcsetFor(sp.photos[0].src)} sizes={half} alt={sp.photos[0].alt} loading="lazy" decoding="async" />}
+          {sp.photos.slice(1, 3).map((ph) => <img class:list={['host__side', { 'host__side--tall': sp.photos.length === 2 }]} src={ph.src} srcset={srcsetFor(ph.src)} sizes={tile} alt={ph.alt} loading="lazy" decoding="async" />)}
         </div>
         <div>
           <p class="eyebrow">ECIC 2026</p>

@@ -10,6 +10,24 @@ import data from '../data/services.json';
 
 const services = data.services as any[];
 const dires = data.dires;
+const orgId = new URL('/#organization', Astro.site).toString();
+// One Service entry per service on this page, using the same wording as the page.
+const servicesLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: services.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Service',
+      name: s.title,
+      description: s.short,
+      url: new URL(`/services#${s.id}`, Astro.site).toString(),
+      provider: { '@id': orgId },
+      areaServed: { '@type': 'Country', name: 'Nigeria' },
+    },
+  })),
+};
 const pad = (n: number) => String(n).padStart(2, '0');
 // Featured product shown beside Education Management (Skoolpath). Replaces the old DIRES block;
 // the unused `dires` line above can go once PR 7 is merged (kept to avoid a merge conflict).
@@ -17,6 +35,7 @@ const product = (data as any).product;
 ---
 <Base
   title="AI Training, Website Development and Digital Solutions | Edunotech"
+  jsonLd={[servicesLd]}
   description="AI training and solutions, website development for schools and businesses, WordPress websites and digital solutions from Edunotech, for clients across Nigeria."
 >
   <PageHero eyebrow="Services" title={data.hero.headline} text={data.hero.text}>
