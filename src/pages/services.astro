@@ -9,8 +9,11 @@ import CtaBand from '../components/CtaBand.astro';
 import data from '../data/services.json';
 
 const services = data.services as any[];
-const product = (data as any).product;
+const dires = data.dires;
 const pad = (n: number) => String(n).padStart(2, '0');
+// Featured product shown beside Education Management (Skoolpath). Replaces the old DIRES block;
+// the unused `dires` line above can go once PR 7 is merged (kept to avoid a merge conflict).
+const product = (data as any).product;
 ---
 <Base
   title="AI Training, Website Development and Digital Solutions | Edunotech"
