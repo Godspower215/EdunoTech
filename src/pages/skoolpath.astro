@@ -44,13 +44,24 @@ const videoLd = {
   contentUrl: new URL('/videos/skoolpath-promo-720p.mp4', Astro.site).toString(),
   publisher: { '@id': `${home}#organization` },
 };
+const tutLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'Skoolpath product walkthrough',
+  description: tut.text,
+  thumbnailUrl: [new URL(tut.poster || '/images/skoolpath/skoolpath-poster-1280w.webp', Astro.site).toString()],
+  uploadDate: '2026-12-10',
+  duration: (tut as any).duration,
+  contentUrl: new URL(tut.src || '/', Astro.site).toString(),
+  publisher: { '@id': `${home}#organization` },
+};
 ---
 <Base
   title="Skoolpath | School Attendance App for Nigerian Schools by Edunotech"
   description="Skoolpath by Edunotech is a tap-card school attendance and records app for Nigerian schools, in development. Book a demo or join the free one-month pilot."
   image="/og-skoolpath.jpg"
   imageAlt="Skoolpath product preview: school attendance dashboard and gate reader phone"
-  jsonLd={[crumbLd, faqLd, videoLd]}
+  jsonLd={[crumbLd, faqLd, videoLd, ...(tut.show && tut.src ? [tutLd] : [])]}
 >
   <!-- Hero -->
   <section class="sp-hero on-dark">
@@ -152,7 +163,7 @@ const videoLd = {
           Your browser cannot play this video. <a href="/videos/skoolpath-promo-720p.mp4">Download the preview (MP4, 2.7 MB)</a>.
         </video>
       </div>
-      <p class="sp-video__note">{sp.video.note} Product preview with sample data.</p>
+      <p class="sp-video__note">{sp.video.note} Product preview with sample data.{tut.show && tut.src && <> Want the full tour? <a href="#tutorial">Watch the walkthrough</a>.</>}</p>
     </div>
   </section>
 

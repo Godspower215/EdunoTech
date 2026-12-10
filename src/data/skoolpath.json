@@ -77,7 +77,7 @@
         "options": [
           {
             "name": "Class Scan",
-            "need": "Any phone and ID cards with a QR code. No extra hardware."
+            "need": "Any phone and ID cards with a QR code. No extra hardware, but it records attendance in class, so there is no gate arrival time and no parent arrival message."
           },
           {
             "name": "Gate Reader",
@@ -195,12 +195,13 @@
     }
   ],
   "tutorial": {
-    "show": false,
-    "eyebrow": "How to use Skoolpath",
-    "heading": "Tutorial: how Skoolpath works",
-    "text": "",
-    "src": "",
-    "poster": "",
-    "note": ""
+    "show": true,
+    "eyebrow": "Product walkthrough",
+    "heading": "How Skoolpath works, screen by screen.",
+    "text": "A full walk through the Skoolpath design in 10 parts: sign-in and school sign-up, choosing an attendance method, the gate reader, the teacher's register, the school admin screens, the live dashboard, the proprietor's watch list, the parent consent page, and what is coming next. Everything shown is a design preview with sample data.",
+    "src": "/videos/skoolpath-walkthrough-720p.mp4",
+    "poster": "/images/skoolpath/skoolpath-walkthrough-poster-1280w.webp",
+    "note": "About 17 minutes, 11 MB. It only loads when you press play.",
+    "duration": "PT17M35S"
   }
 }
