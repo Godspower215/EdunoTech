@@ -79,6 +79,24 @@ const websiteLd = {
     </div>
   </section>
 
+  <!-- Skoolpath (new product) -->
+  <section class="section section--tight">
+    <div class="container">
+      <a class="sp-band on-dark" href="/skoolpath" data-event="cta_home_skoolpath">
+        <div class="sp-band__text">
+          <p class="sp-band__tag"><span>New from Edunotech</span><span class="sp-band__status">In development</span></p>
+          <h2>Skoolpath: attendance and records for Nigerian schools.</h2>
+          <p>Students tap their school ID card at the gate, the office sees it live, and parents get a message. Private schools in Ibadan can book a demo or join a free one-month pilot.</p>
+          <span class="text-link">Explore Skoolpath <Icon name="arrow-right" size={16} /></span>
+        </div>
+        <figure class="sp-band__shot">
+          <img src="/images/skoolpath/skoolpath-hero-640w.webp" srcset="/images/skoolpath/skoolpath-hero-640w.webp 640w, /images/skoolpath/skoolpath-hero-1280w.webp 1280w" sizes="(min-width: 960px) 520px, 100vw" width="640" height="360" alt="Skoolpath product preview: school dashboard and gate reader phone, with sample data" loading="lazy" decoding="async" />
+          <figcaption>Product preview, sample data</figcaption>
+        </figure>
+      </a>
+    </div>
+  </section>
+
   <!-- Approach -->
   <section class="section">
     <div class="container">
@@ -180,6 +198,24 @@ const websiteLd = {
   .hero__steps li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
 
   .service-card { text-decoration: none; color: inherit; }
+
+  .sp-band {
+    display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; text-decoration: none;
+    background: radial-gradient(120% 120% at 90% 0%, #1d5a3c 0%, var(--forest-2) 65%); color: var(--white);
+    border-radius: calc(var(--radius) * 1.5); padding: clamp(1.5rem, 4vw, 3rem);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+  .sp-band:hover { transform: translateY(-3px); box-shadow: var(--shadow); color: var(--white); }
+  @media (min-width: 900px) { .sp-band { grid-template-columns: 1fr 1fr; } }
+  .sp-band h2 { color: var(--white); font-size: var(--step-3); }
+  .sp-band p { color: var(--on-dark-muted); }
+  .sp-band .text-link { color: var(--lime); margin-top: 0.5rem; }
+  .sp-band__tag { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1rem; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  .sp-band__tag span:first-child { background: var(--lime); color: var(--forest); padding: 0.35rem 0.7rem; border-radius: 4px; }
+  .sp-band__status { border: 1px solid rgba(183, 217, 87, 0.6); color: var(--lime); border-radius: 999px; padding: 0.25rem 0.6rem; }
+  .sp-band__shot { margin: 0; }
+  .sp-band__shot img { width: 100%; border-radius: var(--radius); }
+  .sp-band__shot figcaption { font-size: 0.8rem; color: var(--on-dark-muted); margin-top: 0.5rem; }
   .service-card h3 { color: var(--forest); }
 
   .framework-mini { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem); }

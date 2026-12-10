@@ -18,13 +18,14 @@ export interface D1Database {
   batch(statements: D1PreparedStatement[]): Promise<D1Result[]>;
 }
 
-export const CATEGORIES = ['newsletter', 'inquiry', 'partnership', 'ecic'] as const;
+export const CATEGORIES = ['newsletter', 'inquiry', 'partnership', 'ecic', 'skoolpath'] as const;
 export type Category = (typeof CATEGORIES)[number];
 export const CATEGORY_LABELS: Record<Category, string> = {
   newsletter: 'Newsletter',
   inquiry: 'Inquiry',
   partnership: 'Partnership',
   ecic: 'ECIC',
+  skoolpath: 'Skoolpath',
 };
 export const STATUSES = ['new', 'handled'] as const;
 

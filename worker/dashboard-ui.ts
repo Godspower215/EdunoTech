@@ -62,6 +62,7 @@ export const DASHBOARD_HTML = `<!doctype html>
   .cat-inquiry { background: #e3eefc; color: #1d4f91; }
   .cat-partnership { background: #efe6fb; color: #5b2f99; }
   .cat-ecic { background: #e7f6d5; color: #3f6212; }
+  .cat-skoolpath { background: #d9f2e3; color: #0f5132; }
   .st-new { background: var(--new-bg); color: var(--new-ink); }
   .st-handled { background: var(--done-bg); color: var(--done-ink); }
   .detail { border-top: 1px solid var(--line); padding: .9rem; display: grid; gap: .8rem; background: #fcfdfc; }
@@ -100,8 +101,8 @@ export const DASHBOARD_HTML = `<!doctype html>
 </html>`;
 
 export const DASHBOARD_JS = `(() => {
-  const LABELS = { newsletter: 'Newsletter', inquiry: 'Inquiry', partnership: 'Partnership', ecic: 'ECIC' };
-  const ORDER = ['', 'newsletter', 'inquiry', 'partnership', 'ecic'];
+  const LABELS = { newsletter: 'Newsletter', inquiry: 'Inquiry', partnership: 'Partnership', ecic: 'ECIC', skoolpath: 'Skoolpath' };
+  const ORDER = ['', 'newsletter', 'inquiry', 'partnership', 'ecic', 'skoolpath'];
   const state = { category: '', status: '', q: '', from: '', to: '', page: 1 };
   const $ = (id) => document.getElementById(id);
   const form = $('filters');
@@ -155,7 +156,7 @@ export const DASHBOARD_JS = `(() => {
       ['Received', fmtDate(r.created_at)],
       ['Category', LABELS[r.category] || r.category],
       ['Form', r.form],
-      r.topic && [r.category === 'ecic' && r.form === 'ECIC interest' ? 'Interested in' : 'Type', r.topic],
+      r.topic && [(r.category === 'ecic' && r.form === 'ECIC interest') || r.category === 'skoolpath' ? 'Interested in' : 'Type', r.topic],
       ['Name', r.name || '(not given)'],
       ['Email', el('a', { href: 'mailto:' + r.email }, r.email)],
       r.phone && ['Phone', el('a', { href: 'tel:' + r.phone.replace(/[^0-9+]/g, '') }, r.phone)],

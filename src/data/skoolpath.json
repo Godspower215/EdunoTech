@@ -1,0 +1,207 @@
+{
+  "hero": {
+    "kicker": "Skoolpath by Edunotech",
+    "status": "In development",
+    "headline": "Attendance and records for Nigerian schools.",
+    "highlight": "Nigerian schools.",
+    "text": "Students tap their school ID card at the gate. The office sees it live. Parents get a message. Skoolpath is being built now, starting with private schools in Ibadan.",
+    "imageAlt": "Skoolpath product preview: the school attendance dashboard on a laptop and the gate reader on a phone showing a student marked present",
+    "caption": "Product preview. The school, names and numbers are sample data."
+  },
+  "honesty": {
+    "heading": "Where Skoolpath is today",
+    "text": "We are building the working demo now. The screens on this page are design previews filled with made-up sample data. No school uses Skoolpath yet, and we would rather tell you that up front. If you run a school, you can book a demo or join the free one-month pilot below."
+  },
+  "problem": {
+    "eyebrow": "The problem",
+    "heading": "Paper registers. Lost records. Slow mornings.",
+    "text": "Most Nigerian schools, including large private schools, still mark attendance and keep records on paper. Paper is slow, easy to lose, easy to falsify, and hard to use for decisions.",
+    "fromTeachers": {
+      "heading": "What teachers told us",
+      "items": [
+        "Marking the register early in the morning is stressful and slow.",
+        "Paper registers have to survive a whole school year, and often they do not.",
+        "Records get lost. Our founder's own secondary school transcript was lost, and the school issued a makeshift testimonial instead."
+      ]
+    },
+    "fromResearch": {
+      "heading": "What the wider evidence shows",
+      "items": [
+        "Only 53.7% of Nigeria's 230,844 schools reported data to the 2024 Annual School Census.",
+        "A teacher in Adamawa lost almost a full term of attendance records when rain soaked her register.",
+        "Paper records cannot follow a child who changes school."
+      ],
+      "source": "Sources: 2024 Annual School Census (DNEMIS); HumAngle."
+    }
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "heading": "From the gate tap to the parent's phone.",
+    "text": "This is what the demo is being built to do. Every screen below is a design preview with sample data.",
+    "steps": [
+      {
+        "title": "Tap at the gate",
+        "text": "A student taps their school ID card on the reader. Their name, class and photo show on screen, and they are marked present. The target is about 2 seconds per student.",
+        "image": "tap-present",
+        "alt": "Preview of the gate reader screen on a phone showing a sample student marked present"
+      },
+      {
+        "title": "The office sees it live",
+        "text": "The school dashboard shows who is present, late, absent or not yet marked, for the whole school and for each class. It updates within seconds, without reloading the page.",
+        "image": "dashboard",
+        "alt": "Preview of the Skoolpath school dashboard with present, late and absent counts for each class, using sample data"
+      },
+      {
+        "title": "Parents know in seconds",
+        "text": "Parents who have given consent get an arrival message by SMS or WhatsApp. No app to install. Late and absence messages are optional for each school, and every message has an opt-out link.",
+        "image": "parents",
+        "alt": "Preview of a sample arrival message on a parent's phone saying the student arrived at school"
+      },
+      {
+        "title": "No card? One tap",
+        "text": "If a student forgets or loses their card, the class teacher marks them on their phone in one tap plus a reason. Every record shows who marked it and when.",
+        "image": "no-card",
+        "alt": "Preview of the teacher's class register on a phone, marking a sample student present without a card"
+      },
+      {
+        "title": "Know who is missing",
+        "text": "Proprietors see attendance by week and term for each class, and a list of students absent three or more days this term. Export it to PDF or CSV.",
+        "image": "missing",
+        "alt": "Preview of the proprietor summary on a phone with weekly attendance and a watch list, using sample data"
+      },
+      {
+        "title": "Three ways to check students in",
+        "text": "Class Scan: a teacher scans the QR code on each student's card with any phone camera. No extra hardware. Gate Reader: a USB NFC card reader plugs into an Android phone (with an OTG adapter) or the gate laptop, so the phone does not need NFC itself. Wall Terminal: a card terminal fixed at the gate, set to card only, with face and fingerprint switched off. All three keep taps when the internet is down and sync when it comes back.",
+        "image": "phones",
+        "alt": "Preview of the three setup options on phone screens: Class Scan with a QR code, Gate Reader with a plug-in NFC card reader, and Wall Terminal",
+        "options": [
+          {
+            "name": "Class Scan",
+            "need": "Any phone and ID cards with a QR code. No extra hardware, but it records attendance in class, so there is no gate arrival time and no parent arrival message."
+          },
+          {
+            "name": "Gate Reader",
+            "need": "A USB NFC card reader plugged into an Android phone (with a USB OTG adapter) or into the gate laptop, plus NFC tap cards."
+          },
+          {
+            "name": "Wall Terminal",
+            "need": "A card terminal fixed at the gate, plus tap cards."
+          }
+        ],
+        "intro": "Pick the setup that suits your school, and start small if you like. Every option keeps taps when the internet is down and syncs when it comes back."
+      }
+    ]
+  },
+  "video": {
+    "eyebrow": "Watch the preview",
+    "heading": "See Skoolpath in one minute.",
+    "text": "A short walk-through of the design, made with sample data. The video only loads when you press play, so it will not use your data unless you choose to watch.",
+    "note": "About 1 minute, 2.7 MB."
+  },
+  "roadmap": {
+    "eyebrow": "Where it is going",
+    "heading": "One record, from the gate to the transcript.",
+    "text": "Skoolpath starts with attendance because that is what a school can see working on day one. Each next part is built only when the one before it has earned it.",
+    "parts": [
+      {
+        "label": "Building now",
+        "title": "Tap attendance",
+        "text": "Card taps at the gate, a live school dashboard, teacher registers and parent messages."
+      },
+      {
+        "label": "Next",
+        "title": "School records",
+        "text": "Test results, report cards, transcripts and permanent student records that do not get lost."
+      },
+      {
+        "label": "Later",
+        "title": "Student learning",
+        "text": "Personalised, gamified learning for students, only with a parent's consent."
+      }
+    ],
+    "imageAlt": "Collage of Skoolpath preview screens with the words: One record. From the gate to the transcript."
+  },
+  "privacy": {
+    "eyebrow": "Privacy and consent",
+    "heading": "Built for children's data from day one.",
+    "text": "Secondary school students are children under the Nigeria Data Protection Act 2023, so we are designing Skoolpath as if real children's data will go into it.",
+    "items": [
+      "Parents give consent before any message is sent to them, and can withdraw it from a link.",
+      "Consent for the learning app is separate and off by default.",
+      "No fingerprints or face scans. The card is the only thing a student taps.",
+      "We only collect what attendance needs: no home address, religion or health data.",
+      "Each school sees only its own students, and teachers see only their own class.",
+      "The school owns its data. Edunotech processes it for the school under a written agreement.",
+      "Sales demos use made-up students, never a real school's records."
+    ]
+  },
+  "pilot": {
+    "eyebrow": "Free pilot",
+    "heading": "Try Skoolpath in your school, free for one month.",
+    "text": "We are looking for a small number of private schools in Ibadan to pilot Skoolpath on phones. Tell us about your school and we will contact you to arrange a demo or a visit.",
+    "points": [
+      "Free for one month",
+      "Start with Class Scan on the phones you already have. Card readers and wall terminals are options, not a requirement.",
+      "Parent arrival messages included in the pilot",
+      "Outside Ibadan? Send your details anyway and we will keep you posted."
+    ]
+  },
+  "form": {
+    "interests": [
+      "Book a demo",
+      "Join the free one-month pilot",
+      "Keep me updated"
+    ],
+    "roles": [
+      "Proprietor or school owner",
+      "Principal or head teacher",
+      "School administrator",
+      "Teacher",
+      "Parent",
+      "Other"
+    ],
+    "sizes": [
+      "Under 200",
+      "200 to 500",
+      "500 to 1,000",
+      "Over 1,000"
+    ],
+    "success": "Thank you. Your request has been received, and the Edunotech team will contact you about Skoolpath."
+  },
+  "faq": [
+    {
+      "q": "Is Skoolpath available now?",
+      "a": "Not yet. We are building the working demo now. The screens on this page are design previews with sample data. You can book a demo or join the free one-month pilot using the form on this page."
+    },
+    {
+      "q": "What does a school need to start?",
+      "a": "It depends on the option you choose. Class Scan needs only a phone and ID cards with a QR code, so there is no extra hardware. Gate Reader adds a USB NFC card reader plugged into an Android phone or laptop, with tap cards. Wall Terminal uses a card terminal fixed at the gate. A school can start with Class Scan and add readers later."
+    },
+    {
+      "q": "What happens if the internet goes down?",
+      "a": "Skoolpath is designed to keep working offline. Taps are saved on the phone and sync to the school's dashboard when the connection comes back."
+    },
+    {
+      "q": "What if a student forgets their card?",
+      "a": "The class teacher marks the student present or absent on their phone in one tap plus a reason. The record shows who marked it."
+    },
+    {
+      "q": "Do parents need to download an app?",
+      "a": "No. Parents who give consent get messages by SMS or WhatsApp. There is no parent app or login."
+    },
+    {
+      "q": "How much does it cost?",
+      "a": "The pilot is free for one month. Pricing for after the pilot has not been set yet, and we will talk it through with each pilot school before the month ends."
+    }
+  ],
+  "tutorial": {
+    "show": true,
+    "eyebrow": "Product walkthrough",
+    "heading": "How Skoolpath works, screen by screen.",
+    "text": "A full walk through the Skoolpath design in 10 parts: sign-in and school sign-up, choosing an attendance method, the gate reader, the teacher's register, the school admin screens, the live dashboard, the proprietor's watch list, the parent consent page, and what is coming next. Everything shown is a design preview with sample data.",
+    "src": "/videos/skoolpath-walkthrough-720p.mp4",
+    "poster": "/images/skoolpath/skoolpath-walkthrough-poster-1280w.webp",
+    "note": "About 17 minutes, 11 MB. It only loads when you press play.",
+    "duration": "PT17M35S"
+  }
+}

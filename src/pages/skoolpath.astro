@@ -1,0 +1,329 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import SkoolpathInterestForm from '../components/SkoolpathInterestForm.astro';
+import sp from '../data/skoolpath.json';
+
+const img = (name: string, sizes = '(min-width: 960px) 560px, 100vw', big = false) => ({
+  src: `/images/skoolpath/skoolpath-${name}-1280w.webp`,
+  srcset: [
+    `/images/skoolpath/skoolpath-${name}-640w.webp 640w`,
+    `/images/skoolpath/skoolpath-${name}-1280w.webp 1280w`,
+    ...(big ? [`/images/skoolpath/skoolpath-${name}-1920w.webp 1920w`] : []),
+  ].join(', '),
+  sizes,
+  width: 1280,
+  height: 720,
+});
+const tut = (sp as any).tutorial as { show: boolean; eyebrow: string; heading: string; text: string; src: string; poster: string; note: string };
+const hl = sp.hero.headline.endsWith(sp.hero.highlight) ? sp.hero.highlight : '';
+const pageUrl = new URL('/skoolpath', Astro.site).toString();
+const home = new URL('/', Astro.site).toString();
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: sp.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const crumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+    { '@type': 'ListItem', position: 2, name: 'Skoolpath', item: pageUrl },
+  ],
+};
+const videoLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'Skoolpath product preview',
+  description: sp.video.text,
+  thumbnailUrl: [new URL('/images/skoolpath/skoolpath-poster-1280w.webp', Astro.site).toString()],
+  uploadDate: '2026-12-10',
+  duration: 'PT1M2S',
+  contentUrl: new URL('/videos/skoolpath-promo-720p.mp4', Astro.site).toString(),
+  publisher: { '@id': `${home}#organization` },
+};
+const tutLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'Skoolpath product walkthrough',
+  description: tut.text,
+  thumbnailUrl: [new URL(tut.poster || '/images/skoolpath/skoolpath-poster-1280w.webp', Astro.site).toString()],
+  uploadDate: '2026-12-10',
+  duration: (tut as any).duration,
+  contentUrl: new URL(tut.src || '/', Astro.site).toString(),
+  publisher: { '@id': `${home}#organization` },
+};
+---
+<Base
+  title="Skoolpath | School Attendance App for Nigerian Schools by Edunotech"
+  description="Skoolpath by Edunotech is a tap-card school attendance and records app for Nigerian schools, in development. Book a demo or join the free one-month pilot."
+  image="/og-skoolpath.jpg"
+  imageAlt="Skoolpath product preview: school attendance dashboard and gate reader phone"
+  jsonLd={[crumbLd, faqLd, videoLd, ...(tut.show && tut.src ? [tutLd] : [])]}
+>
+  <!-- Hero -->
+  <section class="sp-hero on-dark">
+    <div class="container sp-hero__grid">
+      <div>
+        <p class="sp-kicker"><span class="sp-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17c3-1 2.5-5 5-6.5S17 9 17 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>{sp.hero.kicker}</span><span class="sp-status">{sp.hero.status}</span></p>
+        <h1>{hl ? <>{sp.hero.headline.slice(0, -hl.length).trimEnd()} <span>{hl}</span></> : sp.hero.headline}</h1>
+        <p class="lead">{sp.hero.text}</p>
+        <div class="btn-row">
+          <Button href="#pilot" variant="lime" arrow event="cta_skoolpath_demo">Book a Demo</Button>
+          <Button href="#preview-video" variant="ghost-light" event="cta_skoolpath_video">Watch the 1-Minute Preview</Button>
+        </div>
+      </div>
+      <figure class="sp-shot sp-hero__shot">
+        <img {...img('hero', '(min-width: 960px) 640px, 100vw', true)} alt={sp.hero.imageAlt} loading="eager" fetchpriority="high" decoding="async" />
+        <figcaption>{sp.hero.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Honesty note -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="sp-note">
+        <span class="icon-badge"><Icon name="lightbulb" /></span>
+        <div>
+          <h2>{sp.honesty.heading}</h2>
+          <p>{sp.honesty.text}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="section section--neutral">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{sp.problem.eyebrow}</p>
+        <h2>{sp.problem.heading}</h2>
+        <p>{sp.problem.text}</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="icon-badge"><Icon name="users" /></span>
+          <h3>{sp.problem.fromTeachers.heading}</h3>
+          <ul class="check-list">{sp.problem.fromTeachers.items.map((t) => <li><Icon name="check" size={20} /><span>{t}</span></li>)}</ul>
+        </article>
+        <article class="card">
+          <span class="icon-badge"><Icon name="book" /></span>
+          <h3>{sp.problem.fromResearch.heading}</h3>
+          <ul class="check-list">{sp.problem.fromResearch.items.map((t) => <li><Icon name="check" size={20} /><span>{t}</span></li>)}</ul>
+          <p class="sp-source">{(sp.problem.fromResearch as any).source}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{sp.how.eyebrow}</p>
+        <h2>{sp.how.heading}</h2>
+        <p>{sp.how.text}</p>
+      </div>
+      <ol class="sp-steps">
+        {sp.how.steps.map((s, i) => (
+          <li class="sp-step">
+            <figure class="sp-shot">
+              <img {...img(s.image, '(min-width: 960px) 560px, 100vw', s.image === 'dashboard')} alt={s.alt} loading="lazy" decoding="async" />
+              <figcaption>Product preview, sample data</figcaption>
+            </figure>
+            <div class="sp-step__body">
+              <span class="sp-step__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.title}</h3>
+              {(s as any).options ? (
+                <><p>{(s as any).intro}</p><ul class="sp-options">
+                  {(s as any).options.map((o: { name: string; need: string }) => <li><strong>{o.name}</strong><span>{o.need}</span></li>)}
+                </ul></>
+              ) : <p>{s.text}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section class="section section--dark" id="preview-video">
+    <div class="container sp-video">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">{sp.video.eyebrow}</p>
+        <h2>{sp.video.heading}</h2>
+        <p>{sp.video.text}</p>
+      </div>
+      <div class="sp-video__frame">
+        <video controls preload="none" playsinline width="1280" height="720" poster="/images/skoolpath/skoolpath-poster-1280w.webp">
+          <source src="/videos/skoolpath-promo-720p.mp4" type="video/mp4" />
+          Your browser cannot play this video. <a href="/videos/skoolpath-promo-720p.mp4">Download the preview (MP4, 2.7 MB)</a>.
+        </video>
+      </div>
+      <p class="sp-video__note">{sp.video.note} Product preview with sample data.{tut.show && tut.src && <> Want the full tour? <a href="#tutorial">Watch the walkthrough</a>.</>}</p>
+    </div>
+  </section>
+
+  {tut.show && tut.src && (
+    <section class="section section--neutral" id="tutorial">
+      <div class="container sp-video">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">{tut.eyebrow}</p>
+          <h2>{tut.heading}</h2>
+          {tut.text && <p>{tut.text}</p>}
+        </div>
+        <div class="sp-video__frame">
+          <video controls preload="none" playsinline width="1280" height="720" poster={tut.poster || undefined}>
+            <source src={tut.src} type="video/mp4" />
+            Your browser cannot play this video. <a href={tut.src}>Download the tutorial (MP4)</a>.
+          </video>
+        </div>
+        {tut.note && <p class="sp-video__note sp-video__note--light">{tut.note}</p>}
+      </div>
+    </section>
+  )}
+
+  <!-- Roadmap -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{sp.roadmap.eyebrow}</p>
+        <h2>{sp.roadmap.heading}</h2>
+        <p>{sp.roadmap.text}</p>
+      </div>
+      <div class="split split--top">
+        <ol class="sp-road">
+          {sp.roadmap.parts.map((p, i) => (
+            <li class:list={['sp-road__item', { 'is-now': i === 0 }]}>
+              <span class="sp-road__label">{p.label}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ol>
+        <figure class="sp-shot">
+          <img {...img('one-record')} alt={sp.roadmap.imageAlt} loading="lazy" decoding="async" />
+          <figcaption>Product preview, sample data</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section section--neutral">
+    <div class="container split split--top">
+      <div>
+        <p class="eyebrow">{sp.privacy.eyebrow}</p>
+        <h2>{sp.privacy.heading}</h2>
+        <p class="lead">{sp.privacy.text}</p>
+      </div>
+      <ul class="check-list sp-privacy">
+        {sp.privacy.items.map((t) => <li><Icon name="shield" size={20} /><span>{t}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pilot form -->
+  <section class="section" id="pilot">
+    <div class="container split split--top">
+      <div>
+        <p class="eyebrow">{sp.pilot.eyebrow}</p>
+        <h2>{sp.pilot.heading}</h2>
+        <p class="lead">{sp.pilot.text}</p>
+        <ul class="check-list">
+          {sp.pilot.points.map((t) => <li><Icon name="check" size={20} /><span>{t}</span></li>)}
+        </ul>
+      </div>
+      <div class="form-panel">
+        <h3>Book a demo or join the pilot</h3>
+        <p class="muted">Takes about a minute. We reply by phone, WhatsApp or email.</p>
+        <SkoolpathInterestForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--neutral" id="faq">
+    <div class="container container--narrow">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Common questions about Skoolpath</h2>
+      </div>
+      <div class="sp-faq">
+        {sp.faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="sp-powered">Skoolpath is a product of <a href="/">Edunotech</a>, a technology and education company based in Ibadan. Questions? <a href="/contact">Contact us</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sp-hero { background: radial-gradient(120% 90% at 85% 10%, #1d5a3c 0%, var(--forest-2) 60%); color: var(--white); padding-block: clamp(3.5rem, 8vw, 6rem); overflow: hidden; }
+  .sp-hero__grid { display: grid; gap: clamp(2rem, 5vw, 3.5rem); align-items: center; }
+  @media (min-width: 960px) { .sp-hero__grid { grid-template-columns: 0.9fr 1.1fr; } }
+  .sp-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-weight: 700; color: var(--white); margin-bottom: 1.5rem; }
+  .sp-logo { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--lime); color: var(--forest); }
+  .sp-status { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid rgba(183, 217, 87, 0.6); color: var(--lime); border-radius: 999px; padding: 0.2rem 0.6rem; }
+  .sp-hero h1 { color: var(--white); font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4rem); line-height: 1.02; max-width: 15ch; }
+  .sp-hero h1 span { color: var(--lime); }
+  .sp-hero .lead { color: var(--on-dark-muted); max-width: 52ch; }
+
+  .sp-shot { margin: 0; }
+  .sp-shot img { width: 100%; border-radius: var(--radius); box-shadow: 0 20px 40px -24px rgba(13, 45, 32, 0.6); background: var(--forest-2); }
+  .sp-shot figcaption { margin-top: 0.6rem; font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; }
+  .sp-shot figcaption::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); flex-shrink: 0; }
+  .on-dark .sp-shot figcaption { color: var(--on-dark-muted); }
+
+  .sp-note { display: flex; gap: 1.1rem; align-items: flex-start; background: #fbfdf4; border: 1px solid #dfeeb4; border-left: 5px solid var(--lime); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 1.75rem); }
+  .sp-note h2 { font-size: var(--step-1); margin-bottom: 0.35rem; }
+  .sp-note p { color: var(--charcoal); max-width: 75ch; }
+  .sp-note .icon-badge { flex-shrink: 0; }
+
+  .sp-source { font-size: 0.82rem; color: var(--muted); margin-top: 1rem; }
+
+  .sp-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); }
+  .sp-step { display: grid; gap: clamp(1.25rem, 4vw, 3.5rem); align-items: center; }
+  @media (min-width: 900px) {
+    .sp-step { grid-template-columns: 1.15fr 0.85fr; }
+    .sp-step:nth-child(even) .sp-shot { order: 2; }
+  }
+  .sp-step__num { display: inline-block; font-weight: 800; color: var(--emerald-ink); font-size: 0.85rem; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+  .sp-step__body p { color: var(--muted); font-size: var(--step-0); max-width: 46ch; }
+  .sp-step__body h3 { font-size: var(--step-2); }
+
+  .sp-video__frame { max-width: 960px; margin-inline: auto; border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7); }
+  .sp-video__frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .sp-video__note { text-align: center; font-size: 0.88rem; margin-top: 1rem; }
+  .sp-video__note--light { color: var(--muted); }
+  .sp-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; max-width: 48ch; }
+  .sp-options li { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; border: 1px solid var(--grey); border-radius: var(--radius-sm); }
+  .sp-options strong { color: var(--forest); }
+  .sp-options span { color: var(--muted); font-size: 0.95rem; }
+
+  .sp-road { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .sp-road__item { border: 1px solid var(--grey); border-radius: var(--radius); padding: 1.25rem 1.4rem; }
+  .sp-road__item.is-now { border-color: var(--emerald); background: #f3faf5; }
+  .sp-road__item h3 { margin-bottom: 0.3rem; }
+  .sp-road__item p { color: var(--muted); font-size: 0.97rem; }
+  .sp-road__label { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+  .is-now .sp-road__label { color: var(--emerald-ink); }
+
+  .form-panel h3 { font-size: var(--step-2); margin-bottom: 0.4rem; }
+  .form-panel > p { margin-bottom: 1.5rem; }
+  .sp-privacy li { font-weight: 600; color: var(--forest); }
+
+  .sp-faq { display: grid; gap: 0.75rem; }
+  .sp-faq details { background: var(--white); border-radius: var(--radius-sm); padding: 0 1.15rem; }
+  .sp-faq summary { cursor: pointer; font-weight: 700; color: var(--forest); padding: 1rem 0; list-style-position: outside; }
+  .sp-faq details[open] summary { border-bottom: 1px solid var(--grey); margin-bottom: 0.75rem; }
+  .sp-faq details p { color: var(--muted); padding-bottom: 1rem; }
+  .sp-powered { margin-top: 2rem; color: var(--muted); font-size: 0.95rem; }
+</style>
