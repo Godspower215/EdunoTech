@@ -152,16 +152,17 @@ collections:
               - { name: featuredProgramme, label: Show Problem-Solving Experience feature, widget: boolean, required: false, default: false }
               - { name: cta, label: Button label, widget: string }
               - { name: enquiry, label: Enquiry type for the contact form, widget: select, options: [general, web, ai, education, partnership, pse, ecic-sponsor, ecic-participation, other] }
-          - name: dires
-            label: DIRES product block
+          - name: product
+            label: Featured product block (Skoolpath)
             widget: object
-            hint: "Only switch on once DIRES details are verified and approved for publication."
+            hint: "Shown beside Education Management. Keep the status honest (e.g. In development, Pilot, Available)."
             fields:
               - { name: show, label: Show on the website, widget: boolean, default: false }
               - { name: name, label: Product name, widget: string }
               - { name: label, label: Short label, widget: string }
               - { name: status, label: Availability status, widget: string, required: false, hint: "e.g. In development, Pilot, Available" }
               - { name: description, label: Description, widget: text, required: false }
+              - { name: href, label: Product page link, widget: string, required: false }
               - { name: image, label: Screenshot, widget: image, required: false }
               - { name: imageAlt, label: Screenshot description, widget: string, required: false }
           - name: process

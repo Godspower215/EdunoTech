@@ -1,11 +1,11 @@
 /**
  * Form handler: POST /api/submit (called from worker/index.ts)
  *
- * Receives the Contact, ECIC-interest and newsletter forms, validates and
+ * Receives the Contact, ECIC-interest, Skoolpath-interest and newsletter forms, validates and
  * sanitises them, checks spam protection, then:
  *   1. saves the submission to Cloudflare D1 (binding DB), tagged with a
- *      category (newsletter, inquiry, partnership, ecic) for the /dashboard;
- *   2. if Resend is configured, also emails contact and ECIC submissions.
+ *      category (newsletter, inquiry, partnership, ecic, skoolpath) for the /dashboard;
+ *   2. if Resend is configured, also emails contact, ECIC and Skoolpath submissions.
  *
  * Bindings and variables (Workers > edunotech > Settings):
  *   DB                    D1       submissions database (see wrangler.jsonc)
@@ -57,8 +57,26 @@ const ECIC_INTERESTS = new Set([
   'Other support',
 ]);
 
+const SKOOLPATH_INTERESTS = new Set(['Book a demo', 'Join the free one-month pilot', 'Keep me updated']);
+const SKOOLPATH_ROLES = new Set([
+  'Proprietor or school owner',
+  'Principal or head teacher',
+  'School administrator',
+  'Teacher',
+  'Parent',
+  'Other',
+]);
+const SKOOLPATH_SIZES = new Set(['Under 200', '200 to 500', '500 to 1,000', 'Over 1,000']);
+
 /** Contact-form enquiry types filed under "Partnership" in the dashboard. */
 const PARTNERSHIP_TYPES = new Set(['partnership', 'ecic-sponsor']);
+
+const FORM_NAMES = {
+  contact: 'Contact',
+  'ecic-interest': 'ECIC interest',
+  'skoolpath-interest': 'Skoolpath interest',
+  newsletter: 'Newsletter',
+} as const;
 
 const EMAIL_RE = /^[^\s@<>()"',;:]+@[^\s@<>()"',;:]+\.[a-z]{2,}$/i;
 const PHONE_RE = /^[0-9+()\-\s]{6,40}$/;
@@ -115,12 +133,14 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   }
 
   const formType =
-    input.formType === 'ecic-interest' ? 'ecic-interest' : input.formType === 'newsletter' ? 'newsletter' : 'contact';
+    input.formType === 'ecic-interest' || input.formType === 'skoolpath-interest' || input.formType === 'newsletter'
+      ? (input.formType as 'ecic-interest' | 'skoolpath-interest' | 'newsletter')
+      : 'contact';
   const name = oneLine(clean(input.name, 120));
   const email = oneLine(clean(input.email, 200));
   const organisation = oneLine(clean(input.organisation, 200));
   const phone = oneLine(clean(input.phone, 40));
-  const message = clean(input.message, 5000);
+  let message = clean(input.message, 5000);
   const consent = input.consent === 'yes';
 
   const errors: string[] = [];
@@ -129,7 +149,8 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   if (formType !== 'newsletter') {
     if (!name) errors.push('name');
     if (phone && !PHONE_RE.test(phone)) errors.push('phone');
-    if (message.length < 10) errors.push('message');
+    // The Skoolpath form's message box is optional; every other form needs one.
+    if (formType !== 'skoolpath-interest' && message.length < 10) errors.push('message');
   }
 
   let subject = '';
@@ -146,6 +167,23 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     const list = Array.isArray(input.interests) ? input.interests : [input.interests];
     interests = list.map((v) => clean(v, 80)).filter((v) => ECIC_INTERESTS.has(v));
     if (!interests.length) errors.push('interests');
+  } else if (formType === 'skoolpath-interest') {
+    const list = Array.isArray(input.interests) ? input.interests : [input.interests];
+    interests = list.map((v) => clean(v, 80)).filter((v) => SKOOLPATH_INTERESTS.has(v));
+    const role = clean(input.role, 80);
+    const students = clean(input.students, 40);
+    const location = oneLine(clean(input.location, 120));
+    if (!interests.length) errors.push('interests');
+    if (!SKOOLPATH_ROLES.has(role)) errors.push('role');
+    if (!phone) errors.push('phone');
+    if (!organisation) errors.push('organisation');
+    subject = oneLine(`Skoolpath request: ${organisation}`).slice(0, 200);
+    const extra = [
+      `Role: ${role}`,
+      location && `Town or city: ${location}`,
+      SKOOLPATH_SIZES.has(students) && `Number of students: ${students}`,
+    ].filter(Boolean);
+    message = [...extra, message].filter(Boolean).join('\n');
   }
   if (errors.length) return json({ ok: false, error: 'Some fields are missing or invalid.', fields: errors }, 422);
 
@@ -159,7 +197,9 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   const category: Category =
     formType === 'newsletter'
       ? 'newsletter'
-      : formType === 'ecic-interest' || enquiryType === 'ecic-participation'
+      : formType === 'skoolpath-interest'
+        ? 'skoolpath'
+        : formType === 'ecic-interest' || enquiryType === 'ecic-participation'
         ? 'ecic'
         : PARTNERSHIP_TYPES.has(enquiryType)
           ? 'partnership'
@@ -176,7 +216,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     try {
       const result = await saveSubmission(env.DB, {
         category,
-        form: formType === 'contact' ? 'Contact' : formType === 'ecic-interest' ? 'ECIC interest' : 'Newsletter',
+        form: FORM_NAMES[formType],
         topic: enquiryLabel || interests.join(', '),
         name,
         email,
@@ -199,11 +239,17 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   }
 
   const to = formType === 'ecic-interest' ? env.MAIL_TO_ECIC || env.MAIL_TO! : env.MAIL_TO!;
-  const tag = formType === 'ecic-interest' ? '[ECIC 2027 Interest]' : `[Website Enquiry: ${enquiryLabel}]`;
-  const emailSubject = formType === 'ecic-interest' ? `${tag} ${name}` : `${tag} ${subject}`;
+  const tag =
+    formType === 'ecic-interest'
+      ? '[ECIC 2027 Interest]'
+      : formType === 'skoolpath-interest'
+        ? '[Skoolpath Interest]'
+        : `[Website Enquiry: ${enquiryLabel}]`;
+  const emailSubject =
+    formType === 'ecic-interest' ? `${tag} ${name}` : formType === 'skoolpath-interest' ? `${tag} ${organisation}` : `${tag} ${subject}`;
 
   const rows: [string, string][] = [
-    ['Form', formType === 'ecic-interest' ? 'ECIC 2027 interest' : 'Contact'],
+    ['Form', formType === 'ecic-interest' ? 'ECIC 2027 interest' : FORM_NAMES[formType]],
     ...(enquiryLabel ? ([['Nature of enquiry', enquiryLabel]] as [string, string][]) : []),
     ...(interests.length ? ([['Interested in', interests.join(', ')]] as [string, string][]) : []),
     ['Name', name],

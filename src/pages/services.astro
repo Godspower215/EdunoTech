@@ -9,7 +9,7 @@ import CtaBand from '../components/CtaBand.astro';
 import data from '../data/services.json';
 
 const services = data.services as any[];
-const dires = data.dires;
+const product = (data as any).product;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Base
@@ -67,17 +67,23 @@ const pad = (n: number) => String(n).padStart(2, '0');
             </a>
           )}
 
-          {s.id === 'education-management' && dires.show && (
-            <div class="svc__list dires">
+          {s.id === 'education-management' && product?.show && (
+            <a class="featured-prog on-dark product-card" href={product.href} data-event="cta_services_skoolpath">
               <span class="badge">Featured product</span>
-              <h3>{dires.name}: {dires.label}</h3>
-              {dires.status && <p class="muted"><strong>Status:</strong> {dires.status}</p>}
-              <p>{dires.description}</p>
-              {dires.image && <ImageSlot src={dires.image} alt={dires.imageAlt} need="DIRES screenshot" ratio="16 / 10" light />}
-            </div>
+              <h3>{product.name}: {product.label}</h3>
+              {product.image && (
+                <figure class="product-card__shot">
+                  <img src={product.image} alt={product.imageAlt} width="640" height="360" loading="lazy" decoding="async" />
+                  <figcaption>Product preview, sample data</figcaption>
+                </figure>
+              )}
+              <p>{product.description}</p>
+              {product.status && <p class="product-card__status"><strong>Status:</strong> {product.status}</p>}
+              <span class="text-link">Explore Skoolpath <Icon name="arrow-right" size={16} /></span>
+            </a>
           )}
 
-          {s.id === 'education-management' && !dires.show && (
+          {s.id === 'education-management' && !product?.show && (
             <div class="svc__list">
               <h3>What this covers</h3>
               <ul class="check-list">
@@ -138,6 +144,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .featured-prog p { color: var(--on-dark-muted); font-size: 0.97rem; }
   .featured-prog:hover { background: var(--forest-2); color: var(--white); }
   .featured-prog .text-link { color: var(--lime); }
+  .product-card__shot { margin: 1rem 0; }
+  .product-card__shot img { width: 100%; height: auto; border-radius: var(--radius-sm); }
+  .product-card__shot figcaption { font-size: 0.8rem; color: var(--on-dark-muted); margin-top: 0.4rem; }
+  .featured-prog .product-card__status { font-size: 0.9rem; }
   .engage :global(.process__step) { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.12); }
   .engage :global(.process__step h3) { color: var(--white); }
   .engage :global(.process__step p) { color: var(--on-dark-muted); }

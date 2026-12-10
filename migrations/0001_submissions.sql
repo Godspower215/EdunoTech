@@ -3,8 +3,8 @@
 CREATE TABLE IF NOT EXISTS submissions (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
-  category TEXT NOT NULL,          -- newsletter | inquiry | partnership | ecic
-  form TEXT NOT NULL,              -- Contact | ECIC interest | Newsletter
+  category TEXT NOT NULL,          -- newsletter | inquiry | partnership | ecic | skoolpath
+  form TEXT NOT NULL,              -- Contact | ECIC interest | Skoolpath interest | Newsletter
   topic TEXT NOT NULL DEFAULT '',  -- enquiry type, or ECIC interests
   name TEXT NOT NULL DEFAULT '',
   email TEXT NOT NULL,
