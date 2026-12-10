@@ -5,11 +5,17 @@
  * sanitises them, checks spam protection, then:
  *   1. saves the submission to Cloudflare D1 (binding DB), tagged with a
  *      category (newsletter, inquiry, partnership, ecic, skoolpath) for the /dashboard;
- *   2. if Resend is configured, also emails contact, ECIC and Skoolpath submissions.
+ *   2. emails an alert about every new submission (all four forms) through
+ *      Cloudflare's free send_email binding (worker/notify.ts). If that is not
+ *      set up, falls back to Resend when configured. A failed email never
+ *      loses the entry: it is already saved in step 1.
  *
  * Bindings and variables (Workers > edunotech > Settings):
  *   DB                    D1       submissions database (see wrangler.jsonc)
- * Optional, for email notifications (https://resend.com):
+ *   ALERT_EMAIL           send_email  alert binding (see wrangler.jsonc); its fixed
+ *                         destination_address is the inbox that gets the alerts
+ *   ALERT_FROM            text     sender for alerts (default website@edunotech.com.ng)
+ * Optional, older email route (https://resend.com), used only without ALERT_EMAIL:
  *   RESEND_API_KEY        secret   API key from Resend
  *   MAIL_FROM             text     e.g. "Edunotech Website <website@yourdomain.com>" (domain verified in Resend)
  *   MAIL_TO               text     approved company inbox for general enquiries
@@ -22,9 +28,13 @@
  * instead of pretending to send.
  */
 import { saveSubmission, type Category, type D1Database } from '../../worker/db';
+import { sendAlert, type SendEmailBinding } from '../../worker/notify';
 
 interface Env {
   DB?: D1Database;
+  ALERT_EMAIL?: SendEmailBinding;
+  ALERT_FROM?: string;
+  ALERT_TO?: string;
   RESEND_API_KEY?: string;
   MAIL_FROM?: string;
   MAIL_TO?: string;
@@ -205,7 +215,8 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
           ? 'partnership'
           : 'inquiry';
 
-  const emailReady = Boolean(env.RESEND_API_KEY && env.MAIL_FROM && env.MAIL_TO);
+  const resendReady = Boolean(env.RESEND_API_KEY && env.MAIL_FROM && env.MAIL_TO);
+  const emailReady = Boolean(env.ALERT_EMAIL) || resendReady;
   if (!env.DB && !emailReady) {
     return json({ ok: false, error: 'The form is not connected to an inbox yet.' }, 503);
   }
@@ -233,39 +244,75 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     }
   }
 
-  // 2. Email notification (contact and ECIC only; newsletter signups are just listed).
-  if (!emailReady || formType === 'newsletter') {
+  // 2. Email alert. Resend (the older route) skips newsletter signups.
+  if (!emailReady || (!env.ALERT_EMAIL && formType === 'newsletter')) {
     return saved ? json({ ok: true }) : json({ ok: false, error: 'We could not save your details right now.' }, 500);
   }
 
-  const to = formType === 'ecic-interest' ? env.MAIL_TO_ECIC || env.MAIL_TO! : env.MAIL_TO!;
   const tag =
     formType === 'ecic-interest'
       ? '[ECIC 2027 Interest]'
       : formType === 'skoolpath-interest'
         ? '[Skoolpath Interest]'
-        : `[Website Enquiry: ${enquiryLabel}]`;
+        : formType === 'newsletter'
+          ? '[Newsletter Signup]'
+          : `[Website Enquiry: ${enquiryLabel}]`;
   const emailSubject =
-    formType === 'ecic-interest' ? `${tag} ${name}` : formType === 'skoolpath-interest' ? `${tag} ${organisation}` : `${tag} ${subject}`;
+    formType === 'ecic-interest'
+      ? `${tag} ${name}`
+      : formType === 'skoolpath-interest'
+        ? `${tag} ${organisation}`
+        : formType === 'newsletter'
+          ? `${tag} ${email}`
+          : `${tag} ${subject}`;
 
   const rows: [string, string][] = [
     ['Form', formType === 'ecic-interest' ? 'ECIC 2027 interest' : FORM_NAMES[formType]],
     ...(enquiryLabel ? ([['Nature of enquiry', enquiryLabel]] as [string, string][]) : []),
     ...(interests.length ? ([['Interested in', interests.join(', ')]] as [string, string][]) : []),
-    ['Name', name],
+    ...(name ? ([['Name', name]] as [string, string][]) : []),
     ['Email', email],
-    ['Organisation', organisation || '(not given)'],
-    ['Phone', phone || '(not given)'],
+    ...(formType !== 'newsletter'
+      ? ([
+          ['Organisation', organisation || '(not given)'],
+          ['Phone', phone || '(not given)'],
+        ] as [string, string][])
+      : []),
     ...(subject ? ([['Subject', subject]] as [string, string][]) : []),
     ['Privacy consent', 'Yes'],
-    ['Received', new Date().toISOString()],
+    ['Received', `${new Date().toLocaleString('en-GB', { timeZone: 'Africa/Lagos', dateStyle: 'medium', timeStyle: 'short' })} (Nigeria time)`],
   ];
 
-  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nMessage:\n${message}\n`;
+  const site = new URL(request.url).origin;
+  const footer = `See every entry: ${site}/dashboard`;
+  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}${message ? `\n\nMessage:\n${message}` : ''}\n\n${footer}\n`;
   const html = `<table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif;font-size:14px">${rows
     .map(([k, v]) => `<tr><th align="left" style="color:#123B2A">${esc(k)}</th><td>${esc(v)}</td></tr>`)
-    .join('')}</table><p style="font-family:sans-serif;font-size:14px;white-space:pre-wrap">${esc(message)}</p>`;
+    .join('')}</table>${
+    message ? `<p style="font-family:sans-serif;font-size:14px;white-space:pre-wrap">${esc(message)}</p>` : ''
+  }<p style="font-family:sans-serif;font-size:13px;color:#555"><a href="${esc(site)}/dashboard">Open the dashboard</a> to see every entry.</p>`;
 
+  if (env.ALERT_EMAIL) {
+    try {
+      await sendAlert(env.ALERT_EMAIL, {
+        // The binding's destination_address decides the real inbox; this is
+        // only the envelope value and must match it.
+        to: env.ALERT_TO || 'edunotech.edu@gmail.com',
+        from: env.ALERT_FROM || 'website@edunotech.com.ng',
+        fromName: 'Edunotech Website',
+        replyTo: email,
+        subject: emailSubject,
+        text,
+        html,
+      });
+    } catch (e) {
+      console.error('Alert email failed', e);
+      if (!saved) return json({ ok: false, error: 'We could not send your message right now.' }, 502);
+    }
+    return json({ ok: true });
+  }
+
+  const to = formType === 'ecic-interest' ? env.MAIL_TO_ECIC || env.MAIL_TO! : env.MAIL_TO!;
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',

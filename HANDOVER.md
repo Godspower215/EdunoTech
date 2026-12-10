@@ -20,6 +20,7 @@ Every page has a unique title and description (blueprint section 14), canonical 
 
 - **Contact form:** all fields from blueprint 11.4, with the exact dropdown options and success message. Links such as "Discuss an AI Project" pre-select the right enquiry type.
 - **ECIC 2027 interest form:** the nine participation categories (choose one or more), contact details, a description and consent.
+- **Email alerts (Dec 2026):** every new entry from all four forms is emailed to edunotech.edu@gmail.com from website@edunotech.com.ng, through Cloudflare's free `send_email` binding (`ALERT_EMAIL` in wrangler.jsonc, code in worker/notify.ts). It only works for addresses verified under Email Routing > Destination addresses. Reply-To is the visitor, so hitting Reply answers them. If the email fails, the entry is still saved to the dashboard. Resend below is no longer needed.
 - ECIC emails arrive with the subject prefix `[ECIC 2027 Interest]`. Contact emails arrive as `[Website Enquiry: <type>]`. ECIC can go to a separate inbox (`MAIL_TO_ECIC`).
 - **Spam protection:** a hidden honeypot field, a too-fast-submission check, a same-origin check and Cloudflare Turnstile (once keys are added). All input is validated and escaped on the server.
 - **Until the email service is connected, the endpoint returns "The form is not connected to an inbox yet."** The form shows that error honestly instead of pretending to send.

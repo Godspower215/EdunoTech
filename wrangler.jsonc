@@ -21,6 +21,13 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "edunotech-submissions", "database_id": "cc4222e2-f97b-456a-8b03-c552807b513e" }
   ],
+  // Email alert for every new form entry (worker/notify.ts). Free: Cloudflare
+  // Email Routing lets a Worker send to the account's verified destination
+  // addresses. The address below must be verified under Email Routing >
+  // Destination addresses (it is: it receives info@edunotech.com.ng).
+  "send_email": [
+    { "name": "ALERT_EMAIL", "destination_address": "edunotech.edu@gmail.com" }
+  ],
   // Cloudflare Access settings for /dashboard (not secret). Filled in during setup.
   // "vars": {
   //   "ACCESS_TEAM_DOMAIN": "https://YOUR-TEAM.cloudflareaccess.com",
