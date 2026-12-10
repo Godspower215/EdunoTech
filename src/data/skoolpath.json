@@ -195,7 +195,7 @@
     }
   ],
   "tutorial": {
-    "show": false,
+    "show": true,
     "eyebrow": "Product walkthrough",
     "heading": "How Skoolpath works, screen by screen.",
     "text": "A full walk through the Skoolpath design in 10 parts: sign-in and school sign-up, choosing an attendance method, the gate reader, the teacher's register, the school admin screens, the live dashboard, the proprietor's watch list, the parent consent page, and what is coming next. Everything shown is a design preview with sample data.",
