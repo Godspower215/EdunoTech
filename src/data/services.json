@@ -156,15 +156,6 @@
       "enquiry": "partnership"
     }
   ],
-  "dires": {
-    "show": false,
-    "name": "DIRES",
-    "label": "School Data Management Solution",
-    "description": "",
-    "status": "",
-    "image": "",
-    "imageAlt": ""
-  },
   "process": {
     "heading": "How to engage Edunotech",
     "steps": [
@@ -193,5 +184,15 @@
   "cta": {
     "heading": "Have a project in mind?",
     "text": "Let's discuss your needs and explore how the right technology, expertise, and approach can help you move forward."
+  },
+  "product": {
+    "show": true,
+    "name": "Skoolpath",
+    "label": "Attendance and records for Nigerian schools",
+    "status": "In development. Free one-month pilot open to private schools in Ibadan.",
+    "description": "Students tap their school ID card at the gate, the office sees it live, and parents get a message. School records come next.",
+    "href": "/skoolpath",
+    "image": "/images/skoolpath/skoolpath-hero-640w.webp",
+    "imageAlt": "Skoolpath product preview showing the school dashboard and the gate reader phone, with sample data"
   }
 }

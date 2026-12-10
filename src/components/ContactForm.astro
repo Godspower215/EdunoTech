@@ -24,7 +24,7 @@ import FormShared from './FormShared.astro';
     </div>
     <div class="field">
       <label for="cf-phone">Phone Number <span class="opt">(optional)</span></label>
-      <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" pattern="[0-9+()\-\s]{6,40}" aria-describedby="cf-phone-error" />
+      <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" pattern="[0-9+\(\)\s\-]{6,40}" aria-describedby="cf-phone-error" />
       <p class="field-error" id="cf-phone-error" aria-live="polite"></p>
     </div>
   </div>

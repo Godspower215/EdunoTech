@@ -1,0 +1,83 @@
+---
+import FormShared from './FormShared.astro';
+import data from '../data/skoolpath.json';
+const f = data.form;
+---
+<form class="form" action="/api/submit" method="post" data-form data-event="skoolpath_interest_submit" data-success={f.success}>
+  <input type="hidden" name="formType" value="skoolpath-interest" />
+  <fieldset class="fieldset" data-required-group data-required-msg="Please choose at least one option.">
+    <legend>What would you like? <span class="req" aria-hidden="true">*</span></legend>
+    <div class="choice-grid">
+      {f.interests.map((c, i) => (
+        <label class="choice" for={`sp-int-${i}`}><input id={`sp-int-${i}`} type="checkbox" name="interests" value={c} /> {c}</label>
+      ))}
+    </div>
+    <p class="field-error" aria-live="polite"></p>
+  </fieldset>
+  <div class="form-row form-row--2">
+    <div class="field">
+      <label for="sp-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+      <input id="sp-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="sp-name-error" />
+      <p class="field-error" id="sp-name-error" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="sp-role">Your Role <span class="req" aria-hidden="true">*</span></label>
+      <select id="sp-role" name="role" required aria-describedby="sp-role-error">
+        <option value="">Choose one</option>
+        {f.roles.map((r) => <option value={r}>{r}</option>)}
+      </select>
+      <p class="field-error" id="sp-role-error" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="form-row form-row--2">
+    <div class="field">
+      <label for="sp-school">School Name <span class="req" aria-hidden="true">*</span></label>
+      <input id="sp-school" name="organisation" type="text" autocomplete="organization" required maxlength="200" aria-describedby="sp-school-error" />
+      <p class="field-error" id="sp-school-error" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="sp-location">Town or City <span class="opt">(optional)</span></label>
+      <input id="sp-location" name="location" type="text" autocomplete="address-level2" maxlength="120" placeholder="For example: Ibadan" aria-describedby="sp-location-error" />
+      <p class="field-error" id="sp-location-error" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="form-row form-row--2">
+    <div class="field">
+      <label for="sp-phone">Phone or WhatsApp <span class="req" aria-hidden="true">*</span></label>
+      <input id="sp-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40" pattern="[0-9+\(\)\s\-]{6,40}" aria-describedby="sp-phone-error" />
+      <p class="field-error" id="sp-phone-error" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="sp-email">Email Address <span class="req" aria-hidden="true">*</span></label>
+      <input id="sp-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="sp-email-error" />
+      <p class="field-error" id="sp-email-error" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="field">
+    <label for="sp-size">Number of Students <span class="opt">(optional)</span></label>
+    <select id="sp-size" name="students" aria-describedby="sp-size-error">
+      <option value="">Choose one</option>
+      {f.sizes.map((s) => <option value={s}>{s}</option>)}
+    </select>
+    <p class="field-error" id="sp-size-error" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="sp-message">Anything else we should know? <span class="opt">(optional)</span></label>
+    <textarea id="sp-message" name="message" maxlength="3000" rows="4" aria-describedby="sp-message-error"></textarea>
+    <p class="field-error" id="sp-message-error" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label class="consent" for="sp-consent">
+      <input id="sp-consent" name="consent" type="checkbox" value="yes" required aria-describedby="sp-consent-error" data-required-msg="Please agree to the Privacy Policy so we can contact you about Skoolpath." />
+      <span>I agree that Edunotech may use these details to contact me about Skoolpath, as described in the <a href="/privacy">Privacy Policy</a>. <span class="req" aria-hidden="true">*</span></span>
+    </label>
+    <p class="field-error" id="sp-consent-error" aria-live="polite"></p>
+  </div>
+  <FormShared />
+  <div class="form-status" data-form-status role="status" tabindex="-1"></div>
+  <div><button type="submit" class="btn btn--primary">Send Request</button></div>
+</form>
+<script>
+  import { initForms } from '../scripts/forms';
+  initForms();
+</script>
