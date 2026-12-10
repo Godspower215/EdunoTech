@@ -70,10 +70,25 @@
         "alt": "Preview of the proprietor summary on a phone with weekly attendance and a watch list, using sample data"
       },
       {
-        "title": "Start with the phones you have",
-        "text": "No special hardware to start. An Android phone with NFC works as the gate reader. Taps are saved on the phone when there is no internet and sync when the connection comes back.",
+        "title": "Three ways to check students in",
+        "text": "Class Scan: a teacher scans the QR code on each student's card with any phone camera. No extra hardware. Gate Reader: a USB NFC card reader plugs into an Android phone (with an OTG adapter) or the gate laptop, so the phone does not need NFC itself. Wall Terminal: a card terminal fixed at the gate, set to card only, with face and fingerprint switched off. All three keep taps when the internet is down and sync when it comes back.",
         "image": "phones",
-        "alt": "Preview of three phone screens: class scan, gate reader and wall terminal"
+        "alt": "Preview of the three setup options on phone screens: Class Scan with a QR code, Gate Reader with a plug-in NFC card reader, and Wall Terminal",
+        "options": [
+          {
+            "name": "Class Scan",
+            "need": "Any phone and ID cards with a QR code. No extra hardware, but it records attendance in class, so there is no gate arrival time and no parent arrival message."
+          },
+          {
+            "name": "Gate Reader",
+            "need": "A USB NFC card reader plugged into an Android phone (with a USB OTG adapter) or into the gate laptop, plus NFC tap cards."
+          },
+          {
+            "name": "Wall Terminal",
+            "need": "A card terminal fixed at the gate, plus tap cards."
+          }
+        ],
+        "intro": "Pick the setup that suits your school, and start small if you like. Every option keeps taps when the internet is down and syncs when it comes back."
       }
     ]
   },
@@ -126,7 +141,7 @@
     "text": "We are looking for a small number of private schools in Ibadan to pilot Skoolpath on phones. Tell us about your school and we will contact you to arrange a demo or a visit.",
     "points": [
       "Free for one month",
-      "Runs on Android phones with NFC, no special hardware",
+      "Start with Class Scan on the phones you already have. Card readers and wall terminals are options, not a requirement.",
       "Parent arrival messages included in the pilot",
       "Outside Ibadan? Send your details anyway and we will keep you posted."
     ]
@@ -160,7 +175,7 @@
     },
     {
       "q": "What does a school need to start?",
-      "a": "An Android phone with NFC to act as the gate reader, and student ID cards that work with it. Teachers use the phones they already have. No special hardware is needed for the pilot."
+      "a": "It depends on the option you choose. Class Scan needs only a phone and ID cards with a QR code, so there is no extra hardware. Gate Reader adds a USB NFC card reader plugged into an Android phone or laptop, with tap cards. Wall Terminal uses a card terminal fixed at the gate. A school can start with Class Scan and add readers later."
     },
     {
       "q": "What happens if the internet goes down?",
@@ -178,5 +193,15 @@
       "q": "How much does it cost?",
       "a": "The pilot is free for one month. Pricing for after the pilot has not been set yet, and we will talk it through with each pilot school before the month ends."
     }
-  ]
+  ],
+  "tutorial": {
+    "show": true,
+    "eyebrow": "Product walkthrough",
+    "heading": "How Skoolpath works, screen by screen.",
+    "text": "A full walk through the Skoolpath design in 10 parts: sign-in and school sign-up, choosing an attendance method, the gate reader, the teacher's register, the school admin screens, the live dashboard, the proprietor's watch list, the parent consent page, and what is coming next. Everything shown is a design preview with sample data.",
+    "src": "/videos/skoolpath-walkthrough-720p.mp4",
+    "poster": "/images/skoolpath/skoolpath-walkthrough-poster-1280w.webp",
+    "note": "About 17 minutes, 11 MB. It only loads when you press play.",
+    "duration": "PT17M35S"
+  }
 }

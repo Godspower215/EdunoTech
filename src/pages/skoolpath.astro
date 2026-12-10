@@ -16,6 +16,7 @@ const img = (name: string, sizes = '(min-width: 960px) 560px, 100vw', big = fals
   width: 1280,
   height: 720,
 });
+const tut = (sp as any).tutorial as { show: boolean; eyebrow: string; heading: string; text: string; src: string; poster: string; note: string };
 const hl = sp.hero.headline.endsWith(sp.hero.highlight) ? sp.hero.highlight : '';
 const pageUrl = new URL('/skoolpath', Astro.site).toString();
 const home = new URL('/', Astro.site).toString();
@@ -43,13 +44,24 @@ const videoLd = {
   contentUrl: new URL('/videos/skoolpath-promo-720p.mp4', Astro.site).toString(),
   publisher: { '@id': `${home}#organization` },
 };
+const tutLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'Skoolpath product walkthrough',
+  description: tut.text,
+  thumbnailUrl: [new URL(tut.poster || '/images/skoolpath/skoolpath-poster-1280w.webp', Astro.site).toString()],
+  uploadDate: '2026-12-10',
+  duration: (tut as any).duration,
+  contentUrl: new URL(tut.src || '/', Astro.site).toString(),
+  publisher: { '@id': `${home}#organization` },
+};
 ---
 <Base
   title="Skoolpath | School Attendance App for Nigerian Schools by Edunotech"
   description="Skoolpath by Edunotech is a tap-card school attendance and records app for Nigerian schools, in development. Book a demo or join the free one-month pilot."
   image="/og-skoolpath.jpg"
   imageAlt="Skoolpath product preview: school attendance dashboard and gate reader phone"
-  jsonLd={[crumbLd, faqLd, videoLd]}
+  jsonLd={[crumbLd, faqLd, videoLd, ...(tut.show && tut.src ? [tutLd] : [])]}
 >
   <!-- Hero -->
   <section class="sp-hero on-dark">
@@ -125,7 +137,11 @@ const videoLd = {
             <div class="sp-step__body">
               <span class="sp-step__num">{String(i + 1).padStart(2, '0')}</span>
               <h3>{s.title}</h3>
-              <p>{s.text}</p>
+              {(s as any).options ? (
+                <><p>{(s as any).intro}</p><ul class="sp-options">
+                  {(s as any).options.map((o: { name: string; need: string }) => <li><strong>{o.name}</strong><span>{o.need}</span></li>)}
+                </ul></>
+              ) : <p>{s.text}</p>}
             </div>
           </li>
         ))}
@@ -147,9 +163,28 @@ const videoLd = {
           Your browser cannot play this video. <a href="/videos/skoolpath-promo-720p.mp4">Download the preview (MP4, 2.7 MB)</a>.
         </video>
       </div>
-      <p class="sp-video__note">{sp.video.note} Product preview with sample data.</p>
+      <p class="sp-video__note">{sp.video.note} Product preview with sample data.{tut.show && tut.src && <> Want the full tour? <a href="#tutorial">Watch the walkthrough</a>.</>}</p>
     </div>
   </section>
+
+  {tut.show && tut.src && (
+    <section class="section section--neutral" id="tutorial">
+      <div class="container sp-video">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">{tut.eyebrow}</p>
+          <h2>{tut.heading}</h2>
+          {tut.text && <p>{tut.text}</p>}
+        </div>
+        <div class="sp-video__frame">
+          <video controls preload="none" playsinline width="1280" height="720" poster={tut.poster || undefined}>
+            <source src={tut.src} type="video/mp4" />
+            Your browser cannot play this video. <a href={tut.src}>Download the tutorial (MP4)</a>.
+          </video>
+        </div>
+        {tut.note && <p class="sp-video__note sp-video__note--light">{tut.note}</p>}
+      </div>
+    </section>
+  )}
 
   <!-- Roadmap -->
   <section class="section">
@@ -267,6 +302,11 @@ const videoLd = {
   .sp-video__frame { max-width: 960px; margin-inline: auto; border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7); }
   .sp-video__frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
   .sp-video__note { text-align: center; font-size: 0.88rem; margin-top: 1rem; }
+  .sp-video__note--light { color: var(--muted); }
+  .sp-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; max-width: 48ch; }
+  .sp-options li { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; border: 1px solid var(--grey); border-radius: var(--radius-sm); }
+  .sp-options strong { color: var(--forest); }
+  .sp-options span { color: var(--muted); font-size: 0.95rem; }
 
   .sp-road { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
   .sp-road__item { border: 1px solid var(--grey); border-radius: var(--radius); padding: 1.25rem 1.4rem; }
