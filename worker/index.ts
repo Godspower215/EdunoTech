@@ -33,6 +33,12 @@ const app = {
 
 const PRIMARY_HOST = 'edunotech.com.ng';
 
+// Old page address -> new page address. Search Console showed Google still
+// listing /program/ecic-2026 (from the previous website) in December 2026.
+const LEGACY_REDIRECTS: Record<string, string> = {
+  '/program/ecic-2026': '/ecic',
+};
+
 // Search engine housekeeping, applied to every request (wrangler.jsonc sends
 // all requests through the Worker first, so this also covers the static pages):
 //   - www.edunotech.com.ng redirects permanently to edunotech.com.ng, so Google
@@ -44,6 +50,12 @@ const PRIMARY_HOST = 'edunotech.com.ng';
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    // Addresses from the earlier website that Google still shows in results.
+    // Send them permanently to the matching page on this site.
+    const legacy = LEGACY_REDIRECTS[url.pathname.replace(/\/+$/, '').toLowerCase()];
+    if (legacy && (url.hostname === PRIMARY_HOST || url.hostname === `www.${PRIMARY_HOST}`)) {
+      return Response.redirect(`https://${PRIMARY_HOST}${legacy}`, 301);
+    }
     if (url.hostname === `www.${PRIMARY_HOST}`) {
       url.hostname = PRIMARY_HOST;
       url.protocol = 'https:';
