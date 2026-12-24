@@ -203,5 +203,28 @@
     "poster": "/images/skoolpath/skoolpath-walkthrough-poster-1280w.webp",
     "note": "About 17 minutes, 11 MB. It only loads when you press play.",
     "duration": "PT17M35S"
+  },
+  "download": {
+    "show": false,
+    "src": "",
+    "version": "",
+    "minAndroid": "",
+    "size": "",
+    "sha256": "",
+    "eyebrow": "Android app",
+    "heading": "Download the Skoolpath test app.",
+    "text": "This is an early test version for Android phones, for schools that want to try Skoolpath and tell us what to fix. There is no iPhone version, and parents do not need it.",
+    "steps": [
+      "Open this page on the Android phone you want to use and tap the download button.",
+      "Open the file when it finishes. If Android asks, allow your browser to install apps, then go back and tap Install.",
+      "Android may warn you because the app is not from the Play Store. Only carry on if you downloaded it from edunotech.com.ng.",
+      "Turn the browser's install permission off again when you are done."
+    ],
+    "warning": "Test version: please use made-up names only. Do not enter real students' details.",
+    "whenLive": {
+      "status": "Early test version",
+      "honesty": "An early test version of the Android app is ready to download on this page. It is not the finished product. The screens on this page are design previews filled with made-up sample data, and the app may look different. No school uses Skoolpath yet, and we would rather tell you that up front. If you run a school, you can book a demo or join the free one-month pilot below.",
+      "faqAvailable": "Only as an early test version for Android, which you can download on this page. The finished product is still being built. The screens on this page are design previews with sample data. You can also book a demo or join the free one-month pilot using the form on this page."
+    }
   }
 }

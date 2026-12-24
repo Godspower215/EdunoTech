@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import SkoolpathInterestForm from '../components/SkoolpathInterestForm.astro';
+import { getApk } from '../lib/apk';
 import sp from '../data/skoolpath.json';
 
 const img = (name: string, sizes = '(min-width: 960px) 560px, 100vw', big = false) => ({
@@ -17,13 +18,19 @@ const img = (name: string, sizes = '(min-width: 960px) 560px, 100vw', big = fals
   height: 720,
 });
 const tut = (sp as any).tutorial as { show: boolean; eyebrow: string; heading: string; text: string; src: string; poster: string; note: string };
+// Null until the real APK is in place. The page wording changes with it (download.whenLive).
+const dl = sp.download;
+const apk = getApk(dl);
+const status = apk ? dl.whenLive.status : sp.hero.status;
+const honesty = apk ? dl.whenLive.honesty : sp.honesty.text;
+const faq = sp.faq.map((f) => (apk && f.q === 'Is Skoolpath available now?' ? { ...f, a: dl.whenLive.faqAvailable } : f));
 const hl = sp.hero.headline.endsWith(sp.hero.highlight) ? sp.hero.highlight : '';
 const pageUrl = new URL('/skoolpath', Astro.site).toString();
 const home = new URL('/', Astro.site).toString();
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: sp.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 const crumbLd = {
   '@context': 'https://schema.org',
@@ -67,12 +74,13 @@ const tutLd = {
   <section class="sp-hero on-dark">
     <div class="container sp-hero__grid">
       <div>
-        <p class="sp-kicker"><span class="sp-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17c3-1 2.5-5 5-6.5S17 9 17 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>{sp.hero.kicker}</span><span class="sp-status">{sp.hero.status}</span></p>
+        <p class="sp-kicker"><span class="sp-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17c3-1 2.5-5 5-6.5S17 9 17 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>{sp.hero.kicker}</span><span class="sp-status">{status}</span></p>
         <h1>{hl ? <>{sp.hero.headline.slice(0, -hl.length).trimEnd()} <span>{hl}</span></> : sp.hero.headline}</h1>
         <p class="lead">{sp.hero.text}</p>
         <div class="btn-row">
           <Button href="#pilot" variant="lime" arrow event="cta_skoolpath_demo">Book a Demo</Button>
           <Button href="#preview-video" variant="ghost-light" event="cta_skoolpath_video">Watch the 1-Minute Preview</Button>
+          {apk && <Button href="#download" variant="ghost-light" event="cta_skoolpath_download">Get the Android App</Button>}
         </div>
       </div>
       <figure class="sp-shot sp-hero__shot">
@@ -89,7 +97,7 @@ const tutLd = {
         <span class="icon-badge"><Icon name="lightbulb" /></span>
         <div>
           <h2>{sp.honesty.heading}</h2>
-          <p>{sp.honesty.text}</p>
+          <p>{honesty}</p>
         </div>
       </div>
     </div>
@@ -186,6 +194,31 @@ const tutLd = {
     </section>
   )}
 
+  {apk && (
+    <section class="section" id="download">
+      <div class="container split split--top">
+        <div>
+          <p class="eyebrow">{dl.eyebrow}</p>
+          <h2>{dl.heading}</h2>
+          <p class="lead">{dl.text}</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={apk.href} download data-event="skoolpath_apk_download"><Icon name="download" size={18} />Download APK ({apk.size})</a>
+          </div>
+          <p class="sp-apk__meta">Version {apk.version}. Needs Android {apk.minAndroid} or newer.</p>
+          <details class="sp-apk__hash">
+            <summary>File fingerprint (SHA-256)</summary>
+            <code>{apk.sha256}</code>
+          </details>
+        </div>
+        <div class="form-panel">
+          <h3>How to install it</h3>
+          <ol class="sp-apk__steps">{dl.steps.map((t) => <li>{t}</li>)}</ol>
+          <p class="sp-apk__warning"><strong>{dl.warning}</strong></p>
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- Roadmap -->
   <section class="section">
     <div class="container">
@@ -253,7 +286,7 @@ const tutLd = {
         <h2>Common questions about Skoolpath</h2>
       </div>
       <div class="sp-faq">
-        {sp.faq.map((f) => (
+        {faq.map((f) => (
           <details>
             <summary>{f.q}</summary>
             <p>{f.a}</p>
@@ -307,6 +340,13 @@ const tutLd = {
   .sp-options li { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; border: 1px solid var(--grey); border-radius: var(--radius-sm); }
   .sp-options strong { color: var(--forest); }
   .sp-options span { color: var(--muted); font-size: 0.95rem; }
+
+  .sp-apk__meta { margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
+  .sp-apk__hash { margin-top: 0.5rem; color: var(--muted); font-size: 0.88rem; }
+  .sp-apk__hash summary { cursor: pointer; }
+  .sp-apk__hash code { display: block; margin-top: 0.4rem; overflow-wrap: anywhere; }
+  .sp-apk__steps { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.75rem; }
+  .form-panel > .sp-apk__warning { margin: 1.25rem 0 0; color: var(--forest); }
 
   .sp-road { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
   .sp-road__item { border: 1px solid var(--grey); border-radius: var(--radius); padding: 1.25rem 1.4rem; }
