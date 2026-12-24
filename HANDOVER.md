@@ -43,7 +43,7 @@ Optional upgrade: Cloudflare Access (per-person email codes) takes over automati
 Email via Resend is now optional: submissions are kept in the dashboard either way.
 
 ## 3b. Skoolpath app download (off until the APK is ready)
-The download section on `/skoolpath` is built but hidden. To switch it on, in `src/data/skoolpath.json` under `download`:
+The download sections on the home page and `/skoolpath` are built but hidden, and one switch controls both. To switch it on, in `src/data/skoolpath.json` under `download`:
 1. Up to 25 MiB (Cloudflare's per-file limit): put the APK in `public/downloads/` with its version in the name, and set `src` to `/downloads/<file>.apk`. Size and fingerprint are worked out during the build.
 2. Bigger: attach it to a GitHub Release (free, up to 2 GiB per file, repo must stay public), set `src` to that link, and fill in `size` and `sha256`.
 3. Fill in `version` and `minAndroid`, check the wording matches what the app does, then set `show` to `true`. The "In development" wording on the page changes at the same time (`whenLive`).

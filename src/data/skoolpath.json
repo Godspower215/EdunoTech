@@ -213,7 +213,7 @@
     "sha256": "",
     "eyebrow": "Android app",
     "heading": "Download the Skoolpath test app.",
-    "text": "This is an early test version for Android phones, for schools that want to try Skoolpath and tell us what to fix. There is no iPhone version, and parents do not need it.",
+    "text": "Skoolpath is still in testing. That is why it is an APK file you download here, and not on the Play Store yet. It is for schools that want to try it on an Android phone and tell us what to fix. There is no iPhone version, and parents do not need it.",
     "steps": [
       "Open this page on the Android phone you want to use and tap the download button.",
       "Open the file when it finishes. If Android asks, allow your browser to install apps, then go back and tap Install.",
@@ -222,9 +222,15 @@
     ],
     "warning": "Test version: please use made-up names only. Do not enter real students' details.",
     "whenLive": {
-      "status": "Early test version",
+      "status": "In testing",
       "honesty": "An early test version of the Android app is ready to download on this page. It is not the finished product. The screens on this page are design previews filled with made-up sample data, and the app may look different. No school uses Skoolpath yet, and we would rather tell you that up front. If you run a school, you can book a demo or join the free one-month pilot below.",
       "faqAvailable": "Only as an early test version for Android, which you can download on this page. The finished product is still being built. The screens on this page are design previews with sample data. You can also book a demo or join the free one-month pilot using the form on this page."
+    },
+    "home": {
+      "eyebrow": "Now in testing",
+      "heading": "Try the Skoolpath app on your Android phone.",
+      "text": "Skoolpath is still in testing. That is why it is an APK file for now, and not on the Play Store yet. Expect some rough edges, and please tell us what to fix.",
+      "link": "How to install it"
     }
   }
 }
