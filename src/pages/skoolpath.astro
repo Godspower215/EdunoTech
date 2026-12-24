@@ -205,6 +205,7 @@ const tutLd = {
             <a class="btn btn--primary" href={apk.href} download data-event="skoolpath_apk_download"><Icon name="download" size={18} />Download APK ({apk.size})</a>
           </div>
           <p class="sp-apk__meta">Version {apk.version}. Needs Android {apk.minAndroid} or newer.</p>
+          <p class="sp-apk__meta">{dl.iphone.text} <a href={dl.iphone.href} data-event="skoolpath_web_open">{dl.iphone.link}</a>.</p>
           <details class="sp-apk__hash">
             <summary>File fingerprint (SHA-256)</summary>
             <code>{apk.sha256}</code>
