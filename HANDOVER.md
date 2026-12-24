@@ -42,6 +42,14 @@ Optional upgrade: Cloudflare Access (per-person email codes) takes over automati
 
 Email via Resend is now optional: submissions are kept in the dashboard either way.
 
+## 3b. Skoolpath app download
+One switch controls the download sections on the home page and `/skoolpath`. The APK is a shell around the web app at skoolpath.godspowerolapade.workers.dev, so web app updates need no new APK. To replace the APK, in `src/data/skoolpath.json` under `download`:
+1. Up to 25 MiB (Cloudflare's per-file limit): put the APK in `public/downloads/` with its version in the name, and set `src` to `/downloads/<file>.apk`. Size and fingerprint are worked out during the build.
+2. Bigger: attach it to a GitHub Release (free, up to 2 GiB per file, repo must stay public), set `src` to that link, and fill in `size` and `sha256`.
+3. Fill in `version` and `minAndroid`, check the wording matches what the app does, then set `show` to `true`. The "In development" wording on the page changes at the same time (`whenLive`).
+
+The build fails with a clear message if the file is missing, too big or not an APK.
+
 ## 4. Content manager (CMS)
 
 1. The CMS points at `Godspower215/edunotech` (set in `public/admin/config.yml`).

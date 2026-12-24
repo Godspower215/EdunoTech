@@ -203,5 +203,39 @@
     "poster": "/images/skoolpath/skoolpath-walkthrough-poster-1280w.webp",
     "note": "About 17 minutes, 11 MB. It only loads when you press play.",
     "duration": "PT17M35S"
+  },
+  "download": {
+    "show": true,
+    "src": "/downloads/skoolpath-1.0.0.apk",
+    "version": "1.0.0",
+    "minAndroid": "5.0",
+    "size": "",
+    "sha256": "",
+    "eyebrow": "Android app",
+    "heading": "Download the Skoolpath test app.",
+    "text": "Skoolpath is still in testing. That is why it is an APK file you download here, and not on the Play Store yet. It is for schools that want to try it and tell us what to fix. You need an internet connection to set it up, and parents do not need it.",
+    "steps": [
+      "Open this page on the Android phone you want to use and tap the download button.",
+      "Open the file when it finishes. If Android asks, allow your browser to install apps, then go back and tap Install.",
+      "Android may warn you because the app is not from the Play Store. Only carry on if you downloaded it from edunotech.com.ng.",
+      "Turn the browser's install permission off again when you are done."
+    ],
+    "warning": "Test version: please use made-up students only. Text messages are not switched on yet, so sign-in codes can show on screen and accounts are not private.",
+    "whenLive": {
+      "status": "In testing",
+      "honesty": "An early test version of the Android app is ready to download on this page. It is not the finished product. The screens on this page are design previews filled with made-up sample data, and the app may look different. No school uses Skoolpath yet, and we would rather tell you that up front. If you run a school, you can book a demo or join the free one-month pilot below.",
+      "faqAvailable": "Only as an early test version for Android, which you can download on this page. The finished product is still being built. The screens on this page are design previews with sample data. You can also book a demo or join the free one-month pilot using the form on this page."
+    },
+    "home": {
+      "eyebrow": "Now in testing",
+      "heading": "Try the Skoolpath app on your Android phone.",
+      "text": "Skoolpath is still in testing. That is why it is an APK file for now, and not on the Play Store yet. Expect some rough edges, and please tell us what to fix.",
+      "link": "How to install it"
+    },
+    "iphone": {
+      "text": "On an iPhone or a computer?",
+      "link": "Open Skoolpath in your browser",
+      "href": "https://skoolpath.godspowerolapade.workers.dev/install"
+    }
   }
 }
