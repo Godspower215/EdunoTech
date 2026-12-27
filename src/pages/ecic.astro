@@ -5,6 +5,7 @@ import Icon from '../components/Icon.astro';
 import ImageSlot from '../components/ImageSlot.astro';
 import Placeholder from '../components/Placeholder.astro';
 import EcicInterestForm from '../components/EcicInterestForm.astro';
+import Ecic2027Teaser from '../components/Ecic2027Teaser.astro';
 import ecic from '../data/ecic.json';
 import { srcsetFor } from '../lib/img';
 const tile = '(max-width: 760px) 50vw, 320px';
@@ -47,11 +48,11 @@ const eventLd = {
 const fmtDate = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Base
-  title="ECIC | Innovation Challenge for University Students in Nigeria"
+  title="ECIC | Innovation Challenge for Students in Nigeria"
   image="/og-ecic.jpg"
   jsonLd={e26.finaleVenue ? [eventLd] : []}
   imageAlt="Students holding a framed certificate in front of the ECIC 2026 backdrop"
-  description="The Edunotech Community Innovation Challenge (ECIC) is an innovation challenge for university students in Nigeria. The 2026 finale was held in Ibadan."
+  description="The Edunotech Community Innovation Challenge (ECIC) is an innovation challenge for secondary school and university students in Nigeria. ECIC 2027 is coming."
   footerStatement={ecic.footerStatement}
 >
   <!-- Hero -->
@@ -70,6 +71,8 @@ const fmtDate = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'n
       <ImageSlot src={ecic.hero.image} alt={ecic.hero.imageAlt} need={ecic.hero.imagePlaceholder} ratio="4 / 5" eager class="ecic-hero__img" />
     </div>
   </section>
+
+  <Ecic2027Teaser formHref="#interest" page="ecic" />
 
   <!-- About -->
   <section class="section">
