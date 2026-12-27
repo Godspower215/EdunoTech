@@ -1,0 +1,56 @@
+---
+// ECIC 2027 anticipation flyer with its details as real text, used on the home
+// page and the ECIC page. Copy lives in src/data/ecic.json under "teaser2027".
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import ecic from '../data/ecic.json';
+interface Props { formHref: string; page: 'home' | 'ecic' }
+const { formHref, page } = Astro.props;
+const t = ecic.teaser2027;
+const small = t.flyer.replace('.webp', '-640w.webp');
+---
+{t.show && (
+  <section class="section section--neutral teaser" id="ecic-2027-coming" aria-labelledby="ecic-2027-coming-title">
+    <div class="container teaser__grid">
+      <a class="teaser__flyer" href={t.flyer} target="_blank" rel="noopener" data-event={`${page}_ecic_2027_flyer`}>
+        <img src={t.flyer} srcset={`${small} 640w, ${t.flyer} 1440w`} sizes="(min-width: 900px) 480px, 100vw" width="1440" height="1800" alt={t.flyerAlt} loading="lazy" decoding="async" />
+        <span class="sr-only">(opens the full-size flyer in a new tab)</span>
+      </a>
+      <div>
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h2 id="ecic-2027-coming-title">{t.heading}</h2>
+        <p class="lead">{t.text}</p>
+        <h3>Two categories</h3>
+        <ul class="teaser__cats">
+          {t.categories.map((c) => <li><Icon name={c.icon} size={22} /> {c.title}</li>)}
+        </ul>
+        <h3>What to expect</h3>
+        <ol class="teaser__steps">
+          {t.expect.map((e) => <li>{e}</li>)}
+        </ol>
+        <p class="teaser__note"><strong>{t.joinHeading}</strong> {t.joinText}</p>
+        <div class="btn-row">
+          <Button href={formHref} arrow event={`cta_${page}_ecic_2027_interest`}>Express Interest</Button>
+          {page === 'home' && <Button href="/ecic" variant="secondary">Discover ECIC</Button>}
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .teaser__grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  @media (min-width: 900px) { .teaser__grid { grid-template-columns: minmax(0, 480px) 1fr; } }
+  .teaser__flyer { display: block; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform 0.25s var(--ease); }
+  .teaser__flyer:hover { transform: translateY(-3px); }
+  .teaser__flyer img { width: 100%; }
+  .teaser h3 { margin: 1.75rem 0 0.75rem; }
+  .teaser__cats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .teaser__cats li { display: flex; align-items: center; gap: 0.6rem; background: var(--white); border: 1px solid var(--grey); border-radius: var(--radius-sm); padding: 0.75rem 1rem; font-weight: 700; color: var(--forest); }
+  .teaser__cats :global(svg) { color: var(--emerald); }
+  .teaser__steps { margin: 0; padding-left: 1.3rem; }
+  .teaser__steps li { padding-left: 0.35rem; margin-bottom: 0.4rem; }
+  .teaser__steps li::marker { color: var(--emerald-ink); font-weight: 800; }
+  .teaser__note { margin-top: 1.75rem; }
+  .teaser__note strong { color: var(--forest); }
+</style>

@@ -1,7 +1,7 @@
 {
   "hero": {
     "headline": "Every community has problems. Every young person has the potential to create solutions.",
-    "text": "The Edunotech Community Innovation Challenge (ECIC) is a student-focused innovation initiative that encourages university students to identify real challenges within their communities, develop practical solutions, and present their ideas.",
+    "text": "The Edunotech Community Innovation Challenge (ECIC) is a student-focused innovation initiative that encourages secondary school and university students to identify real challenges within their communities, develop practical solutions, and present their ideas.",
     "image": "/images/ecic/ecic-2026-certificate-winner.webp",
     "imageAlt": "A student holding a framed certificate in front of the ECIC 2026 backdrop",
     "imagePlaceholder": "Approved ECIC 2026 photograph for the page header"
@@ -224,6 +224,31 @@
     "Group photographs"
   ],
   "announcements": [],
+  "teaser2027": {
+    "show": true,
+    "eyebrow": "Coming in 2027",
+    "heading": "ECIC 2027 is on the way.",
+    "text": "See a problem. Build the answer. The next edition of the Edunotech Community Innovation Challenge will welcome secondary school and university students.",
+    "flyer": "/images/ecic/ecic-2027-coming.webp",
+    "flyerAlt": "ECIC 2027 flyer. Coming in 2027: See a problem. Build the answer. Two categories, secondary school students and university students. Details on how to join will be shared on the Edunotech website and social pages.",
+    "categories": [
+      {
+        "icon": "school",
+        "title": "Secondary school students"
+      },
+      {
+        "icon": "graduation",
+        "title": "University students"
+      }
+    ],
+    "expect": [
+      "Find a real problem in your community.",
+      "Turn your idea into a practical solution.",
+      "Finalists present at the Grand Finale."
+    ],
+    "joinHeading": "Want to be part of it?",
+    "joinText": "When it is time to join, we will share the details here and on our social pages. Until then, you can express interest and we will contact you as plans develop."
+  },
   "edition2027": {
     "heading": "The Next Chapter: ECIC 2027",
     "paragraphs": [
