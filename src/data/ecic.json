@@ -227,10 +227,10 @@
   "teaser2027": {
     "show": true,
     "eyebrow": "Coming in 2027",
-    "heading": "ECIC 2027 is on the way.",
-    "text": "See a problem. Build the answer. The next edition of the Edunotech Community Innovation Challenge will welcome secondary school and university students.",
+    "heading": "2026 was their turn. 2027 could be yours.",
+    "text": "ECIC 2027 is coming. The next edition of the Edunotech Community Innovation Challenge will welcome secondary school and university students.",
     "flyer": "/images/ecic/ecic-2027-coming.webp",
-    "flyerAlt": "ECIC 2027 flyer. Coming in 2027: See a problem. Build the answer. Two categories, secondary school students and university students. Details on how to join will be shared on the Edunotech website and social pages.",
+    "flyerAlt": "ECIC '27 flyer showing seven ECIC 2026 innovators, some holding certificates. 2026 was their turn. 2027 could be yours. Two categories: secondary school and university. Applications are not open yet. Anticipate!",
     "categories": [
       {
         "icon": "school",
@@ -242,12 +242,12 @@
       }
     ],
     "expect": [
-      "Find a real problem in your community.",
-      "Turn your idea into a practical solution.",
-      "Finalists present at the Grand Finale."
+      "Find a problem in your community.",
+      "Build a solution.",
+      "Pitch it at the finale."
     ],
     "joinHeading": "Want to be part of it?",
-    "joinText": "When it is time to join, we will share the details here and on our social pages. Until then, you can express interest and we will contact you as plans develop."
+    "joinText": "Applications are not open yet. When it is time to join, we will share the details here and on our social pages. Until then, you can express interest and we will contact you as plans develop."
   },
   "edition2027": {
     "heading": "The Next Chapter: ECIC 2027",
