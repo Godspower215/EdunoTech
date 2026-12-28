@@ -1,6 +1,6 @@
 # Edunotech website: handover and launch checklist
 
-Status: built and tested locally. Not deployed. No GitHub repo, Cloudflare project or email account has been created.
+Status: live at https://edunotech.com.ng. Cloudflare Workers Builds publishes every push to `main`. If a merge does not go live within a few minutes, check that the GitHub repository is still connected to the `edunotech` Worker in Cloudflare (Settings > Build); after reconnecting, a new push or a manual build is needed to publish earlier merges.
 
 ## 1. Stack, and why
 
